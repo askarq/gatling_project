@@ -1,0 +1,8 @@
+mappings:
+  - match: "gatling.*.*.*.*"
+    name: "gatling_${5}"
+    labels:
+      simulation: $1
+      scenario: $2
+      group: $3
+      request: $4
