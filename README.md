@@ -33,7 +33,7 @@
 
 ```bash
 # Терминал 1: запустить x2i (ждёт results)
-x2i /app/gatling/target/gatling -a http://INFLUX_HOST:8086 -b gatling -d -l ./log/x2i.log
+x2i /app/gatling/target/gatling -a http://201.50.100.47:8086 -b gatling -d -l ./log/x2i.log
 
 # Терминал 2: запустить Gatling
 ./mvnw gatling:test -Dgatling.simulationClass=mypackage.ApiToKafkaParallelSimulation
