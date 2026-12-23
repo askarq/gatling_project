@@ -6,14 +6,8 @@
 
 | Класс | Описание |
 |-------|----------|
-| `mypackage.ApiToKafkaOutSimulation` | Только `/api/emulate/out` |
-| `mypackage.ApiToKafkaRsSimulation` | Только `/api/emulate/rs` |
-| `mypackage.ApiToKafkaParallelSimulation` | Оба эндпоинта параллельно |
-| `mypackage.ApiToKafkaCombinedSimulation` | Оба эндпоинта параллельно + embed Kafka |
-| `mypackage.ComputerDatabaseSimulation` | Стандартный демо-сценарий Gatling |
-| `mypackage.EmulateSimulation` | Эмуляция |
-| `emulator.EmulatorSimulation` | Эмулятор |
-| `kafka.KafkaSimulation` | Kafka |
+| `mypackage.ApiToKafkaParallelSimulation` | `/api/emulate/out` и  `/api/emulate/rs`|
+
 
 ## Быстрый старт
 
@@ -61,12 +55,3 @@ Gatling (Maven) ──simulation.log──▶ x2i ──HTTP──▶ InfluxDB
 - x2i парсит лог и отправляет point'ы в InfluxDB (requests, groups, users, errors, tests)
 - `gatling.conf`: `writers = [console, file]` — file writer обязателен для x2i
 
-## InfluxDB
-
-Создать базу перед первым запуском:
-
-```bash
-curl -X POST "http://INFLUX_HOST:8086/query" --data-urlencode "q=CREATE DATABASE gatling"
-```
-
-Версия: InfluxDB OSS 1.8.x (v2+ не поддерживается x2i).
